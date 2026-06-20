@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0; }
+  body { padding: 0.5in; box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Mágico — index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/views.css">
+<style>
+  body { background: var(--areia); height: 100vh; overflow: hidden; }
+  .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; height: 100vh; }
+
+  /* ---------------- Sidebar ---------------- */
+  .sidebar {
+    background: var(--cinza-sidebar);
+    border-right: 1px solid var(--linha);
+    display: flex; flex-direction: column;
+    padding: 18px 16px;
+    overflow-y: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 6px 8px 16px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--rosa), var(--roxo));
+    display: grid; place-items: center; color: #fff;
+    box-shadow: var(--sombra-rosa); flex: 0 0 auto;
+  }
+  .brand-mark .ico { width: 22px; height: 22px; fill: #fff; stroke: #fff; }
+  .brand-name { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.1rem; line-height: 1.12; color: var(--ink); }
+  .brand-sub { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dourado); margin-top: 4px; }
+
+  /* buffet switcher */
+  .buffet {
+    display: flex; align-items: center; gap: 11px;
+    background: var(--surface); border: 1px solid var(--linha);
+    border-radius: var(--r-md); padding: 10px 12px;
+    box-shadow: var(--sombra-sm); cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    margin-bottom: 18px;
+  }
+  .buffet:hover { border-color: var(--rosa-300); }
+  .buffet .pin { width: 34px; height: 34px; border-radius: 10px; background: var(--rosa-claro); display: grid; place-items: center; color: var(--rosa); flex: 0 0 auto; }
+  .buffet .pin .ico { width: 18px; height: 18px; }
+  .buffet .meta { min-width: 0; flex: 1; }
+  .buffet .meta .k { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .buffet .meta .v { font-family: var(--fonte-titulo); font-weight: 500; font-size: var(--t-sm); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buffet .chev { color: var(--ink-3); width: 18px; height: 18px; flex: 0 0 auto; }
+
+  .nav-label { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 0 10px 8px; }
+  .nav { display: flex; flex-direction: column; gap: 3px; }
+  .nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: var(--r-md);
+    color: var(--ink-2); font-weight: 700; font-size: var(--t-sm);
+    transition: background .14s ease, color .14s ease;
+    position: relative;
+  }
+  .nav a .ico { width: 20px; height: 20px; flex: 0 0 auto; }
+  .nav a:hover { background: rgba(212,83,126,.08); color: var(--rosa-700); }
+  .nav a.active { background: var(--rosa-claro); color: var(--rosa-700); box-shadow: inset 0 0 0 1px var(--linha-rosa); }
+  .nav a.active::before { content: ""; position: absolute; left: -16px; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; background: var(--rosa); }
+  .nav a .tag { margin-left: auto; }
+
+  .side-foot { margin-top: auto; padding-top: 16px; }
+  .user-card {
+    display: flex; align-items: center; gap: 11px;
+    padding: 9px 10px; border-radius: var(--r-md);
+    transition: background .14s ease; cursor: pointer;
+  }
+  .user-card:hover { background: rgba(212,83,126,.08); }
+  .user-card .meta { min-width: 0; flex: 1; }
+  .user-card .meta .n { font-weight: 800; font-size: var(--t-sm); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-card .meta .r { font-size: var(--t-xs); color: var(--ink-2); }
+  .user-card .out { color: var(--ink-3); width: 18px; height: 18px; }
+  .user-card:hover .out { color: var(--rosa); }
+
+  /* ---------------- Main ---------------- */
+  .main { display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+
+  .topbar {
+    height: var(--topbar-h); flex: 0 0 auto;
+    display: grid; grid-template-columns: 1fr minmax(320px, 520px) 1fr;
+    align-items: center; gap: var(--e-5);
+    padding: 0 var(--e-8);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linha);
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; }
+  .crumb { color: var(--ink-3); font-weight: 700; font-size: var(--t-sm); }
+  .crumb b { color: var(--ink); }
+  .search { width: 100%; }
+  .top-right { display: flex; align-items: center; justify-content: flex-end; gap: var(--e-4); }
+  .date-pill {
+    display: flex; align-items: center; gap: 9px;
+    background: var(--surface); border: 1px solid var(--linha); border-radius: var(--r-md);
+    padding: 8px 14px; font-weight: 700; font-size: var(--t-sm); color: var(--ink);
+    box-shadow: var(--sombra-sm);
+  }
+  .date-pill .ico { width: 17px; height: 17px; color: var(--rosa); }
+  .bell {
+    position: relative; width: 42px; height: 42px; border-radius: var(--r-md);
+    background: var(--surface); border: 1px solid var(--linha); box-shadow: var(--sombra-sm);
+    display: grid; place-items: center; color: var(--ink-2);
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .bell:hover { border-color: var(--rosa-300); color: var(--rosa-700); }
+  .bell .ico { width: 20px; height: 20px; }
+  .bell .count { position: absolute; top: -5px; right: -5px; border: 2px solid var(--areia); }
+
+  .content { flex: 1; overflow-y: auto; padding: var(--e-8); }
+  .content-inner { max-width: 1180px; margin: 0 auto; }
+
+  /* page header */
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e-6); margin-bottom: var(--e-8); flex-wrap: wrap; }
+  .page-head h1 { font-size: var(--t-h1); }
+  .page-head .hi { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-weight: 700; font-size: var(--t-sm); margin-bottom: 6px; }
+  .page-head .hi .ico { width: 16px; height: 16px; color: var(--dourado); }
+  .page-actions { display: flex; gap: var(--e-3); }
+
+  /* stat grid */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-5); margin-bottom: var(--e-8); }
+  .ico-rosa { background: var(--rosa-claro); color: var(--rosa); }
+  .ico-gold { background: var(--dourado-veu); color: var(--dourado); }
+  .ico-roxo { background: var(--roxo-veu); color: var(--roxo); }
+  .ico-green{ background: var(--sucesso-veu); color: var(--sucesso); }
+
+  /* two-col */
+  .grid-2 { display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--e-6); align-items: start; }
+
+  .list { display: flex; flex-direction: column; }
+  .list-item { display: flex; align-items: center; gap: var(--e-3); padding: 14px var(--e-6); border-bottom: 1px solid var(--linha); }
+  .list-item:last-child { border-bottom: none; }
+  .list-item .ttl { font-weight: 700; font-size: var(--t-sm); }
+  .list-item .sub { font-size: var(--t-xs); color: var(--ink-2); margin-top: 2px; }
+
+  /* occupancy bars */
+  .occ { display: flex; flex-direction: column; gap: 13px; padding: var(--e-6); }
+  .occ-row { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 12px; }
+  .occ-row .d { font-weight: 800; font-size: var(--t-xs); color: var(--ink-2); }
+  .occ-row .pct { font-weight: 800; font-size: var(--t-xs); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rosa-300), var(--rosa)); }
+  .bar.full > span { background: linear-gradient(90deg, var(--dourado), #d99127); }
+
+  @media (max-width: 1080px){ .stat-grid{ grid-template-columns: repeat(2,1fr); } .grid-2{ grid-template-columns: 1fr; } }
+  @media (max-width: 880px){ .app{ grid-template-columns: 1fr; } .sidebar{ display:none; } .topbar{ grid-template-columns: 1fr auto; } .search{ display:none; } }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ico"><use href="#i-star"/></svg></div>
+      <div>
+        <div class="brand-name">Software Mágico</div>
+        <div class="brand-sub">Franquia Mundo</div>
+      </div>
+    </div>
+
+    <div class="buffet" title="Trocar de buffet">
+      <div class="pin"><svg class="ico"><use href="#i-pin"/></svg></div>
+      <div class="meta">
+        <div class="k">Buffet ativo</div>
+        <div class="v">Mundo Mágico — Campinas</div>
+      </div>
+      <svg class="chev"><use href="#i-chevronDown"/></svg>
+    </div>
+
+    <div class="nav-label">Operação</div>
+    <nav class="nav" id="nav">
+      <a href="#dashboard" data-route="dashboard" class="active"><svg class="ico"><use href="#i-dashboard"/></svg> Dashboard</a>
+      <a href="#calendario" data-route="calendario"><svg class="ico"><use href="#i-calendar"/></svg> Calendário</a>
+      <a href="#contratos" data-route="contratos"><svg class="ico"><use href="#i-contract"/></svg> Contratos <span class="badge badge-rosa tag">8</span></a>
+      <a href="#cardapios" data-route="cardapios"><svg class="ico"><use href="#i-menu"/></svg> Cardápios</a>
+      <a href="#mesas" data-route="mesas"><svg class="ico"><use href="#i-tables"/></svg> Layout de Mesas</a>
+    </nav>
+
+    <div class="nav-label" style="margin-top:18px">Gestão</div>
+    <nav class="nav" id="nav2">
+      <a href="#usuarios" data-route="usuarios"><svg class="ico"><use href="#i-users"/></svg> Usuários</a>
+      <a href="#manutencoes" data-route="manutencoes"><svg class="ico"><use href="#i-wrench"/></svg> Manutenções <span class="badge badge-alerta tag">3</span></a>
+      <a href="#configuracoes" data-route="configuracoes"><svg class="ico"><use href="#i-settings"/></svg> Configurações</a>
+    </nav>
+
+    <div class="side-foot">
+      <hr class="divider" style="margin-bottom:12px">
+      <div class="user-card">
+        <div class="avatar" style="background:linear-gradient(135deg,var(--roxo),var(--rosa))">MA</div>
+        <div class="meta">
+          <div class="n">Marina Alves</div>
+          <div class="r">Gerente · Campinas</div>
+        </div>
+        <svg class="out"><use href="#i-logout"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <!-- topbar -->
+    <header class="topbar">
+      <div class="top-left">
+        <span class="crumb"><b>Dashboard</b></span>
+      </div>
+      <div class="search">
+        <div class="input-icon">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <input class="input" type="text" placeholder="Buscar festas, contratos, clientes…">
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="date-pill"><svg class="ico"><use href="#i-calendar"/></svg> Terça, 2 de junho</div>
+        <button class="bell" aria-label="Notificações"><svg class="ico"><use href="#i-bell"/></svg><span class="count">5</span></button>
+      </div>
+    </header>
+
+    <!-- content -->
+    <main class="content">
+      <div class="content-inner" id="view"></div>
+      <div style="text-align:center;margin-top:var(--e-10)">
+        <a href="Design System.html" class="btn btn-secondary"><svg class="ico"><use href="#i-sparkle"/></svg> Ver o Design System completo</a>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="scripts/icons.js"></script>
+<script src="scripts/views-core.js"></script>
+<script src="scripts/views-ops.js"></script>
+<script>
+  const META = {
+    dashboard:    'Dashboard',
+    calendario:   'Calendário',
+    contratos:    'Contratos',
+    cardapios:    'Cardápios',
+    mesas:        'Layout de Mesas',
+    usuarios:     'Usuários',
+    manutencoes:  'Manutenções',
+    configuracoes:'Configurações',
+  };
+  const viewEl = document.getElementById('view');
+  const content = document.querySelector('.content');
+
+  function render(route){
+    if(!META[route] || !window.VIEWS[route]) route = 'dashboard';
+    viewEl.innerHTML = window.VIEWS[route]();
+    // re-resolve <use> icons that were injected as strings (already valid svg use refs)
+    document.querySelectorAll('.nav a, #nav2 a').forEach(a => a.classList.toggle('active', a.dataset.route === route));
+    document.querySelector('.crumb b').textContent = META[route];
+    document.title = `Software Mágico — ${META[route]}`;
+    content.scrollTop = 0;
+  }
+
+  function go(route){ if(location.hash.slice(1) !== route){ location.hash = route; } else { render(route); } }
+
+  window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+  // atalhos data-go dentro das telas
+  document.body.addEventListener('click', e => {
+    const t = e.target.closest('[data-go]');
+    if(t){ e.preventDefault(); go(t.dataset.go); }
+  });
+
+  render(location.hash.slice(1) || 'dashboard');
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "index";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  @page { margin: 0.5cm; }\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks, whose
+  // slides are sized to the page.
+  try {
+    if (!document.querySelector('deck-stage')) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a body padding inset only when we also zero the
+      // @page margin; computed style can't tell us (it reports screen media),
+      // so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /body\s*\{[^}]*padding/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>

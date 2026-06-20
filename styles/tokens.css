@@ -1,0 +1,170 @@
+/* ============================================================
+   SOFTWARE MÁGICO — Design Tokens
+   Sistema de gestão para buffets infantis · Franquia Mundo
+   ============================================================ */
+
+:root {
+  /* ---- Marca · cores principais ---- */
+  --rosa:        #D4537E;  /* primária */
+  --rosa-700:    #B23E66;  /* hover/escuro */
+  --rosa-300:    #E68BAA;  /* claro */
+  --dourado:     #BA7517;  /* dourado */
+  --dourado-700: #97600F;
+  --roxo:        #7F77DD;  /* roxo suave */
+  --roxo-700:    #5F57C0;
+  --branco:      #FFFFFF;
+
+  /* ---- Marca · suporte / superfícies ---- */
+  --rosa-claro:  #FBEAF0;  /* fundo de card / destaque suave */
+  --rosa-veu:    #FDF4F7;  /* veu rosa ainda mais leve */
+  --cinza-sidebar: #F1EFE8;/* sidebar neutra quente */
+  --areia:       #FAF8F3;  /* fundo de página */
+  --dourado-veu: #FBF2E2;  /* fundo dourado suave */
+  --roxo-veu:    #EFEEFB;  /* fundo roxo suave */
+
+  /* superfícies neutras (theme-aware) */
+  --surface:     #FFFFFF;  /* cards, inputs, painéis brancos */
+  --surface-sub: #FBFAF6;  /* superfície sutil (ex.: dias fora do mês) */
+  --inset:       #F1EFE8;  /* superfície recuada (segmented, chips neutros) */
+  --topbar-bg:   rgba(250,248,243,.86); /* topbar/header translúcido */
+  --track:       #ECE6DC;  /* trilhos de barra/toggle */
+
+  /* ---- Tinta / texto ---- */
+  --ink:         #3A2B33;  /* texto principal — ameixa quente */
+  --ink-2:       #6E5E66;  /* texto secundário */
+  --ink-3:       #9C8E95;  /* texto terciário / placeholder */
+  --linha:       #ECE6DC;  /* bordas / divisórias */
+  --linha-rosa:  #F2D9E2;  /* borda em superfícies rosadas */
+
+  /* ---- Estados semânticos (harmonizados em oklch) ---- */
+  --sucesso:     #2F9E6E;
+  --sucesso-veu: #E4F4EC;
+  --alerta:      #BA7517;  /* = dourado */
+  --alerta-veu:  #FBF2E2;
+  --perigo:      #D6504F;
+  --perigo-veu:  #FBEAEA;
+  --info:        #7F77DD;  /* = roxo */
+  --info-veu:    #EFEEFB;
+
+  /* ---- Tipografia ---- */
+  --fonte-titulo: 'Fredoka', 'Nunito Sans', system-ui, sans-serif;
+  --fonte-corpo:  'Nunito Sans', system-ui, -apple-system, sans-serif;
+  --fonte-mono:   'Spline Sans Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* escala tipográfica */
+  --t-display: 2.5rem;   /* 40px */
+  --t-h1:      2rem;     /* 32px */
+  --t-h2:      1.5rem;   /* 24px */
+  --t-h3:      1.25rem;  /* 20px */
+  --t-lg:      1.125rem; /* 18px */
+  --t-base:    1rem;     /* 16px */
+  --t-sm:      0.875rem; /* 14px */
+  --t-xs:      0.75rem;  /* 12px */
+
+  /* ---- Raios ---- */
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  22px;
+  --r-pill: 999px;
+
+  /* ---- Sombras (leves, camada única) ---- */
+  --sombra-sm: 0 1px 2px rgba(58, 43, 51, 0.06);
+  --sombra-md: 0 4px 14px rgba(58, 43, 51, 0.07);
+  --sombra-lg: 0 10px 30px rgba(58, 43, 51, 0.09);
+  --sombra-rosa: 0 8px 22px rgba(212, 83, 126, 0.22);
+
+  /* ---- Espaçamento (base 4) ---- */
+  --e-1: 4px;  --e-2: 8px;  --e-3: 12px; --e-4: 16px;
+  --e-5: 20px; --e-6: 24px; --e-8: 32px; --e-10: 40px;
+  --e-12: 48px; --e-16: 64px;
+
+  /* ---- Layout ---- */
+  --sidebar-w: 264px;
+  --topbar-h: 72px;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   TEMA ESCURO — sobrescreve superfícies, textos, véus e tonais.
+   Os matizes da marca (rosa/dourado/roxo) permanecem; o que muda
+   são as superfícies neutras e os tons sobre fundo escuro.
+   ============================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* superfícies neutras quentes */
+  --areia:         #1B161D;  /* fundo de página */
+  --surface:       #271F2A;  /* cards / inputs / painéis */
+  --surface-sub:   #221B25;  /* superfície sutil */
+  --inset:         #17121A;  /* superfície recuada (segmented/chips) */
+  --cinza-sidebar: #211A24;  /* sidebar */
+  --topbar-bg:     rgba(27,22,29,.82);
+  --track:         #3A2F3E;
+
+  /* texto */
+  --ink:    #F4ECF0;
+  --ink-2:  #BBA9B4;
+  --ink-3:  #897A83;
+  --linha:      #392F3D;
+  --linha-rosa: #4A2F3C;
+
+  /* tons de hover/texto sobre véu (clareados p/ contraste no escuro) */
+  --rosa-700:    #F2A2BE;
+  --dourado-700: #E6B45C;
+  --roxo-700:    #B3ACF2;
+
+  /* véus tonais escuros (fundo de badges, ícones, tabelas) */
+  --rosa-claro:  #3A2530;
+  --rosa-veu:    #2C2128;
+  --dourado-veu: #33270F;
+  --roxo-veu:    #272442;
+  --sucesso-veu: #16291F;
+  --alerta-veu:  #33270F;
+  --perigo-veu:  #361F1F;
+  --info-veu:    #272442;
+
+  /* semânticos clareados p/ texto/ícone no escuro */
+  --sucesso: #56C996;
+  --alerta:  #E6B45C;
+  --perigo:  #F0827F;
+
+  /* sombras mais densas no escuro */
+  --sombra-sm: 0 1px 2px rgba(0,0,0,.35);
+  --sombra-md: 0 4px 16px rgba(0,0,0,.40);
+  --sombra-lg: 0 12px 34px rgba(0,0,0,.50);
+  --sombra-rosa: 0 8px 22px rgba(212,83,126,.34);
+}
+
+/* ---- Reset enxuto ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  font-size: var(--t-base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--areia);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background .25s ease, color .25s ease;
+}
+h1, h2, h3, h4, h5 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+::selection { background: var(--rosa-300); color: #fff; }
+
+/* scrollbar suave */
+* { scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--track); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--ink-3); background-clip: padding-box; border: 3px solid transparent; }
